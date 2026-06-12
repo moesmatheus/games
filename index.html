@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Cabinet — a small shelf of games</title>
+<meta name="description" content="A small shelf of hand-poured browser games. One file each, no installs, no accounts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E14'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23C9A86A'%3E%E2%9C%B6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B0E14;
+  --bench:#141A24;
+  --bench-2:#1A2230;
+  --brass:#C9A86A;
+  --brass-dim:rgba(201,168,106,.34);
+  --parchment:#E8E3D5;
+  --dim:rgba(232,227,213,.52);
+  --faint:rgba(232,227,213,.20);
+  --glass:rgba(205,222,255,.40);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100dvh;
+  background:var(--ink);
+  background-image:
+    radial-gradient(1100px 540px at 50% -10%, rgba(201,168,106,.10), transparent 62%),
+    radial-gradient(800px 500px at 88% 112%, rgba(61,109,255,.06), transparent 60%),
+    radial-gradient(600px 400px at 4% 96%, rgba(225,75,120,.04), transparent 60%);
+  color:var(--parchment);
+  font-family:'Geist Mono',ui-monospace,monospace;
+  display:flex;flex-direction:column;align-items:center;
+  padding:0 20px;
+  overflow-x:hidden;
+}
+/* film grain */
+body::after{
+  content:'';position:fixed;inset:-50%;pointer-events:none;z-index:1;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+main{width:100%;max-width:960px;position:relative;z-index:2;display:flex;flex-direction:column;flex:1}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;padding:11vh 10px 54px}
+.hero .over{
+  font-size:10.5px;letter-spacing:3.2px;text-transform:uppercase;color:var(--brass);
+  opacity:0;animation:rise .8s .1s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.hero .over::before,.hero .over::after{content:'\2736';margin:0 14px;color:var(--brass-dim)}
+.hero h1{
+  font-family:'Fraunces',serif;font-style:italic;font-weight:600;
+  font-size:clamp(52px,9.5vw,92px);letter-spacing:.5px;line-height:1.04;
+  margin:18px 0 20px;
+  opacity:0;animation:rise .8s .25s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.hero h1 .the{font-weight:400;color:var(--dim);font-size:.55em;display:block;letter-spacing:4px}
+.hero .tag{
+  font-size:11.5px;letter-spacing:1.6px;color:var(--dim);line-height:2;
+  opacity:0;animation:rise .8s .4s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- shelf label ---------- */
+.rule{
+  display:flex;align-items:center;gap:16px;margin:0 6px 34px;
+  font-size:10px;letter-spacing:2.8px;text-transform:uppercase;color:var(--dim);white-space:nowrap;
+  opacity:0;animation:rise .8s .5s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.rule::before,.rule::after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--brass-dim),transparent)}
+
+/* ---------- shelf & cards ---------- */
+.shelf{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:22px;padding-bottom:30px;
+}
+.card{
+  position:relative;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,var(--bench-2),var(--bench));
+  border:1px solid var(--brass-dim);border-radius:18px;
+  padding:26px 24px 22px;text-decoration:none;color:var(--parchment);
+  transition:transform .35s cubic-bezier(.2,.9,.3,1.2),border-color .25s,box-shadow .35s;
+  opacity:0;animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.card:nth-child(1){animation-delay:.6s}
+.card:nth-child(2){animation-delay:.74s}
+.card:nth-child(3){animation-delay:.88s}
+a.card:hover{
+  transform:translateY(-6px);
+  border-color:var(--brass);
+  box-shadow:0 22px 50px rgba(0,0,0,.5),0 0 0 1px rgba(201,168,106,.25),0 0 38px rgba(201,168,106,.10);
+}
+a.card:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+/* bottle illustration, standing on its shelf line */
+.art{position:relative;display:flex;align-items:flex-end;justify-content:center;height:168px;margin-bottom:20px}
+.art::after{ /* the shelf */
+  content:'';position:absolute;left:8%;right:8%;bottom:-2px;height:1.5px;
+  background:linear-gradient(90deg,transparent,var(--brass-dim) 25%,var(--brass-dim) 75%,transparent);
+}
+.art .spark{
+  position:absolute;top:14px;right:24%;color:var(--brass);font-size:15px;
+  opacity:0;transform:scale(.3) rotate(-30deg);transition:all .4s cubic-bezier(.2,1.6,.4,1);
+}
+a.card:hover .art .spark{opacity:1;transform:scale(1) rotate(0)}
+.bottle{
+  position:relative;width:48px;height:132px;margin-bottom:8px;
+  transform-origin:50% 92%;
+  transition:transform .5s cubic-bezier(.34,1.56,.5,1);
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));
+}
+a.card:hover .bottle{transform:rotate(-9deg) translateY(-4px)}
+.bottle .lip{
+  position:absolute;top:0;left:-4px;right:-4px;height:10px;
+  border:1.5px solid rgba(205,222,255,.5);border-radius:5px;
+}
+.bottle .glass{
+  position:absolute;top:7px;left:0;right:0;bottom:0;
+  border:1.5px solid var(--glass);border-radius:7px 7px 24px 24px;
+  background:rgba(16,21,30,.55);overflow:hidden;
+}
+.liq{position:absolute;left:0;right:0}
+.liq.l1{bottom:0;height:30px;background:linear-gradient(180deg,#2D68FF,#1c47b8)}
+.liq.l2{bottom:30px;height:27px;background:linear-gradient(180deg,#11B5A5,#0c8076)}
+.liq.l3{bottom:57px;height:27px;background:linear-gradient(180deg,#FFD60A,#c4a505)}
+.liq.l4{bottom:84px;height:27px;background:linear-gradient(180deg,#F036B4,#ad2380);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35)}
+.glass .shine{
+  position:absolute;top:9px;bottom:10px;left:6px;width:7px;border-radius:4px;
+  background:linear-gradient(90deg,rgba(255,255,255,.16),transparent);
+}
+/* ghost bottle for reserved slots */
+.bottle.ghost .lip{border-style:dashed;border-color:var(--faint)}
+.bottle.ghost .glass{border-style:dashed;border-color:var(--faint);background:rgba(16,21,30,.3)}
+.bottle.ghost .glass::after{
+  content:'?';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:var(--faint);font-size:19px;font-family:'Geist Mono',monospace;
+}
+.card .info h2{
+  font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:27px;letter-spacing:.4px;
+  margin-bottom:7px;
+}
+.card .kind{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--dim);line-height:1.8}
+.card .modes{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.card .modes span{
+  font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);
+  border:1px solid var(--faint);border-radius:999px;padding:4px 10px;
+}
+.card .play{
+  margin-top:20px;align-self:flex-start;
+  font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--brass);
+  border:1px solid var(--brass-dim);border-radius:999px;padding:8px 16px;
+  transition:background .2s,color .2s;
+}
+a.card:hover .play{background:var(--brass);color:#16120A;font-weight:600}
+.card.empty{border-style:dashed;border-color:rgba(232,227,213,.14)}
+.card.empty .info h2{color:var(--dim)}
+.card.empty .kind{color:var(--faint)}
+
+/* ---------- footer ---------- */
+footer{
+  margin-top:auto;text-align:center;padding:34px 0 30px;
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--faint);
+}
+footer .m{color:var(--brass-dim);margin:0 8px}
+
+@media (max-width:600px){
+  .hero{padding-top:8vh}
+  .shelf{gap:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .hero .over,.hero h1,.hero .tag,.rule,.card{opacity:1}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="over">hand-poured browser games</p>
+    <h1><span class="the">the</span>Cabinet</h1>
+    <p class="tag">a small shelf of games &mdash; one file each &middot; no installs &middot; no accounts</p>
+  </header>
+
+  <div class="rule"><span>tonight&rsquo;s shelf</span></div>
+
+  <section class="shelf">
+    <!-- ============================================================
+         To add a game:
+         1. create games/<slug>/index.html (self-contained)
+         2. copy the <a class="card"> block below, point href at it,
+            and swap the art/title/description
+         ============================================================ -->
+    <a class="card" href="games/decant/">
+      <div class="art">
+        <div class="bottle" aria-hidden="true">
+          <i class="lip"></i>
+          <div class="glass">
+            <span class="liq l1"></span><span class="liq l2"></span><span class="liq l3"></span><span class="liq l4"></span>
+            <i class="shine"></i>
+          </div>
+        </div>
+        <span class="spark">&#10038;</span>
+      </div>
+      <div class="info">
+        <h2>Decant</h2>
+        <p class="kind">a liquid sorting puzzle</p>
+        <div class="modes"><span>classic</span><span>hidden</span><span>daily</span></div>
+      </div>
+      <span class="play">play &rarr;</span>
+    </a>
+
+    <div class="card empty">
+      <div class="art">
+        <div class="bottle ghost" aria-hidden="true"><i class="lip"></i><div class="glass"></div></div>
+      </div>
+      <div class="info">
+        <h2>Soon</h2>
+        <p class="kind">something is distilling&hellip;</p>
+      </div>
+    </div>
+
+    <div class="card empty">
+      <div class="art">
+        <div class="bottle ghost" aria-hidden="true"><i class="lip"></i><div class="glass"></div></div>
+      </div>
+      <div class="info">
+        <h2>Soon</h2>
+        <p class="kind">this shelf space is reserved</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>poured with claude<span class="m">&#10038;</span>served from github pages</footer>
+</main>
+</body>
+</html>
